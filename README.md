@@ -45,8 +45,7 @@ print(impact_beyond_book(book, notional=1_000_000, side="buy"))  # sqrt-law impa
 ## Venue data layer (`quant_marketdata.venues`)
 
 One `Venue` protocol, canonical schemas, an instrument registry and an incremental Parquet store, so every
-venue's history lands in the same shape. Adapters, all over public JSON APIs without venue SDKs (see the
-Quant-lab spec `2026-10-15-multi-venue-data-layer-design.md`):
+venue's history lands in the same shape. Adapters, all over public JSON APIs without venue SDKs:
 
 | Venue | Native symbol | Funding | Datasets |
 |---|---|---|---|
@@ -133,12 +132,12 @@ qmd-download --venues bybit okx bitget gate --datasets funding --since 2026-10-2
 ```
 
 **Data terms.** None of these venues grants commercial use of its public data (OKX: "personal, non-commercial
-trading"): read Quant-lab's `docs/reference/venue_inventory_2026-10.md` §4 and its decision log before any use
+trading"): read each venue's terms before any use
 beyond research.
 
 ### Raw funding archive backfill (`quant_marketdata.venues.raw_archive`)
 
-Quant-lab's `scripts/collect_window_funding.py` (task `quant-window-collect`) archives the funding rows OKX and
+A collector of your own can archive the funding rows OKX and
 Bitget serve before they leave their window, as served, under `<root>/_raw/<venue>/funding/<instrument>.parquet`.
 `backfill_funding(venue, root=...)` (or `qmd-download --venue okx --raw-backfill`) reads that archive with the
 venue's own parser, merges it into `venues/<venue>/funding/` (a stored row wins at the same time) and recomputes
@@ -152,9 +151,8 @@ qmd-download --venues okx bitget --datasets funding --raw-backfill
 
 Options and binary contracts have a life cycle (listing, expiry, settlement), structured attributes and
 volumes that a one-file-per-symbol perp layout cannot hold (Kalshi KXBTCD alone creates ~4,500 markets a
-day). They get their own schemas, registry and partitioned store (Quant-lab spec
-`2026-10-18-options-prediction-markets-design.md`). Data only: implied probabilities, distributions and
-hourly vol are estimated in Quant-lab.
+day). They get their own schemas, registry and partitioned store.
+Data only: implied probabilities, distributions and hourly vol are left to the code that reads it.
 
 | Venue | Protocol | Contracts | Live (snapshot) | History |
 |---|---|---|---|---|

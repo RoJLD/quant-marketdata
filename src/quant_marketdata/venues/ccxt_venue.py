@@ -15,8 +15,8 @@ What ccxt does here, and what it does not:
   in ``settle_assets`` (USDT, USDC); the venue's own fields stay in ``market["info"]``.
 - **Unified methods** are the generic path, for a venue whose overrides are not written yet:
   ``fetch_funding_rate_history`` paged forward from ``since``, ``fetch_funding_rates`` for the intervals,
-  ``fetch_open_interest`` per symbol and ``fetch_tickers`` for prices. The 2026-10-29 inventory (Quant-lab
-  ``docs/reference/venue_inventory_2026-10.md`` §6) found that most venues ignore ccxt's ``since`` (Bitget,
+  ``fetch_open_interest`` per symbol and ``fetch_tickers`` for prices. An inventory of 2026-10-29
+  found that most venues ignore ccxt's ``since`` (Bitget,
   Gate, MEXC, BingX, HTX, WhiteBIT, Crypto.com, Bitfinex; OKX maps it to ``before``, which returns the newest
   page after it), that ccxt reads Bybit's both-sides open interest and has none for Gate. A venue is therefore
   registered only with overrides checked on its raw payloads, frozen in recorded fixtures.

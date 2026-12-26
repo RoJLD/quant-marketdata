@@ -545,11 +545,11 @@ def test_call_retries_network_errors_but_not_anti_bot_refusals():
         venue.call(blocked)
 
 
-# -- raw archive backfill (Quant-lab #94's archive) -------------------------------------------------------
+# -- raw archive backfill (a collector's archive) -------------------------------------------------------
 
 
 def write_archive(root, venue, symbol, rows, time_field):
-    """An archive file as Quant-lab's collect_window_funding.py writes it."""
+    """An archive file as the collector writes it."""
     rows = sorted(rows, key=lambda r: int(r[time_field]))
     stamps = [int(r[time_field]) for r in rows]
     data = {"funding_time": pa.array(stamps, pa.int64()).cast(pa.timestamp("ms", tz="UTC"))}

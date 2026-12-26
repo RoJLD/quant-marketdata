@@ -25,7 +25,7 @@ Conventions checked on raw payloads, 2026-10-30 (fixtures in ``tests/fixtures/ok
   Bybit's one-side ``singleOpenInterest`` (34,012); the payload itself does not say. The ccxt ticker has no
   mark or index: ``public/mark-price`` and ``market/index-tickers`` (keyed by ``instFamily``, ``BTC-USDT``).
 - Terms: public market data "solely for your own personal, non-commercial trading" (OKX API Agreement §9.4):
-  Robin's reading pending (Quant-lab ``wi-venue-data-terms``).
+  not cleared for any other use.
 """
 
 from __future__ import annotations

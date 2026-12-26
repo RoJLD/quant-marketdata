@@ -3,8 +3,7 @@
 All notable changes to **quant-marketdata** are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/).
-The shared market- and funding-data layer of the platform; the cross-repo dependency map lives in the
-Quant-lab repo's `docs/PLATFORM.md`.
+The shared market- and funding-data layer of the platform.
 
 ## [Unreleased]
 
@@ -13,7 +12,7 @@ Quant-lab repo's `docs/PLATFORM.md`.
 Tier 1 CEX through ccxt: Bybit, OKX, Bitget and Gate perps (funding history, specs, live open interest and
 prices, registry), behind a new `ccxt` extra, with every flagged convention checked on raw payloads on
 2026-10-30 and frozen in fixtures; a backfill from the raw funding archive for the two venues that serve a window
-only. Work item `wi-qmd-ccxt-adapter` (Quant-lab spec `2026-10-29-venue-expansion-brainstorm.md` §3 step 2).
+only.
 
 ### Added
 - **`venues.ccxt_venue.CcxtVenue`**: a generic perp venue backed by ccxt, imported lazily (the core stays
@@ -47,8 +46,8 @@ only. Work item `wi-qmd-ccxt-adapter` (Quant-lab spec `2026-10-29-venue-expansio
   on one venue and not on another. Eleven newcomer rows whose underlying is of the other kind than the id's on
   the earlier venues are unresolved by decision (Bybit `GMEUSDT`, `MDTUSDT`, `PENGUSDT`, `10000WENUSDT`,
   `ONUSDT`, `BTTUSDT`; OKX `ON`, `BB`, `QNT`; Gate `CAT_USDT`, `RTX_USDT`).
-- **`venues.raw_archive.backfill_funding`**: merges the raw funding archive that Quant-lab's
-  `collect_window_funding.py` writes (`<root>/_raw/<venue>/funding/<instrument>.parquet`, Quant-lab #94) into the
+- **`venues.raw_archive.backfill_funding`**: merges the raw funding archive that a
+  separate collector writes (`<root>/_raw/<venue>/funding/<instrument>.parquet`) into the
   store, parsed by the venue's own parser, stored rows winning, intervals recomputed over the union; read-only
   on the archive, no network.
 - `paging.backward_fetch` (newest-first cursor paging, with steps over empty windows) and `paging.numbered_fetch`.
@@ -101,7 +100,7 @@ Consumers moving from v0.3.0 also get v0.4.0's instrument-id change for restrict
 - **`Dataset.PRICES`**: `Venue.prices(symbols=None)`, a live snapshot of every perp's mark price, the index
   its funding premium is measured against (`index_kind`: Lighter, Binance, Aster, Extended `index`;
   Hyperliquid `oracle`; Paradex `underlying`) and the last trade (Hyperliquid: mid; Binance/Aster: none),
-  one request per venue (`PRICES_COLUMNS`, `make_prices`). For the basis scan of Quant-lab (F2).
+  one request per venue (`PRICES_COLUMNS`, `make_prices`). For a basis scan.
 - **Binance Vision open-interest history** (`venues.binance_vision`, `qmd-binance-vision`): the daily USD-M
   `metrics` archives of data.binance.vision over plain HTTPS, each zip verified against its `.CHECKSUM`
   (SHA-256) before it is read, stored as `Dataset.OPEN_INTEREST_HISTORY` (`OPEN_INTEREST_HISTORY_COLUMNS`:
@@ -117,7 +116,7 @@ Consumers moving from v0.3.0 also get v0.4.0's instrument-id change for restrict
 ### Fixed
 - **Extended `settle_asset` is `USDC`**, not the `USD` the API serves as `collateralAssetName`: Extended's one
   collateral asset is USDC (docs: "a single collateral balance (USDC)"; `info/assets` gives it the L1 id of
-  the USDC ERC-20 on Ethereum). Ids do not change. Quant-lab's allocator blocked every Extended leg on the
+  the USDC ERC-20 on Ethereum). Ids do not change. An allocator that reads it blocked every Extended leg on the
   `USD` value, which maps to no settlement asset.
 - **Lighter `SPX` is the SPX6900 memecoin** (`crypto`, no `underlying_ref`), not an equity index: it trades
   near 0.35, sits in Lighter's crypto insurance fund, and matches Hyperliquid `SPX` and Binance/Aster
@@ -150,8 +149,7 @@ Changed): consumers keyed on `instrument_id` map the Extended stock perps when t
 - Registry: Paradex rule (`<BASE>-USD-PERP`, `k` = x1000) and overrides for its TradFi perps; explicit
   "left unresolved" decisions with their reason (`registry_overrides.UNRESOLVED`); non-ASCII names are
   reported as such.
-- **Dated contracts** (`quant_marketdata.venues.contracts`, spec Quant-lab
-  `2026-10-18-options-prediction-markets-design.md`): canonical schemas of option and binary contracts,
+- **Dated contracts** (`quant_marketdata.venues.contracts`): canonical schemas of option and binary contracts,
   chain and quote snapshots, trades, candles and settlements, with canonical ids
   (`BTC-USD-20261023T0800-82000-C`, `BTC-USD-20261018T1000-GE81500`; the settlement index is a column,
   never part of an id); the `OptionsVenue` and `BinaryVenue` protocols; a point-in-time contract
@@ -248,7 +246,7 @@ live order book snapshots and a websocket recorder. Additive only: v0.2 consumer
   market stats, into the shared store (`venues/<venue>/stream/…`), with the canonical `instrument_id` on every
   row. Venue-agnostic recorder (order book continuity by nonce chain, resubscription on gaps, reconnection
   with backoff, trade de-duplication, part files compacted daily, a `_health.json` freshness file) and a
-  Lighter protocol, without the Lighter SDK. Ported from the Quant_Lighter prototype. `qmd-record run` and
+  Lighter protocol, without the Lighter SDK. Ported from an earlier prototype. `qmd-record run` and
   `qmd-record check` (live book vs REST snapshots, replayed files vs live book). New `[stream]` extra
   (`websockets`, `pyarrow`); the core does not import it.
 
@@ -275,7 +273,7 @@ live order book snapshots and a websocket recorder. Additive only: v0.2 consumer
 
 ## [0.1.0] — 2026-08-02
 
-Initial public release. The shared market-data & execution primitives, extracted from the Quant-lab program
+Initial public release. The shared market-data & execution primitives, extracted from a research program
 so the realism experiments and the live fund depend on one source of truth.
 
 ### Added

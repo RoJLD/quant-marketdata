@@ -9,7 +9,7 @@ core package does not import this sub-package.
     liquidations = trades[trades["type"] == "liquidation"]
     book = book_at(read_stream("lighter", "order_book", "BTC", start="2026-10-17"))
 
-Spec: Quant-lab ``docs/specs/2026-10-17-stream-recorder-design.md``. Ported from the Quant_Lighter prototype.
+Ported from an earlier prototype.
 """
 
 from quant_marketdata.venues.stream.book import (
