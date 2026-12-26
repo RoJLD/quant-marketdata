@@ -12,8 +12,7 @@
 
 Recording: ``qmd-snapshot`` (one pass) and ``qmd-options-daily`` (``quant_marketdata.venues.snapshot``).
 
-Spec: Quant-lab ``docs/specs/2026-10-18-options-prediction-markets-design.md``. Data only: estimators
-(implied probabilities, distributions, hourly vol) live in Quant-lab.
+Data only: estimators (implied probabilities, distributions, hourly vol) live in the code that reads it.
 """
 
 from quant_marketdata.venues.contracts.fees import FEE_MODELS, kalshi_fee

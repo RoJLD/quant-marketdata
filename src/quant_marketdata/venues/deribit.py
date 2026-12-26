@@ -1,9 +1,8 @@
 """Deribit option chains over the direct public API (``https://www.deribit.com/api/v2/public``), stdlib only.
 
-Decision (spec §3.7.4): a direct adapter, not OpenBB -- its ``deribit`` provider would pull pydantic and
-FastAPI into the core, and everything it serves without a key is covered here. OpenBB stays possible on the
-Quant-lab side (``[openbb]`` extra) as a one-off cross-check of a chain snapshot. Deribit funding and DVOL
-(today in ``quant_lab.data.deribit``) are not ported yet: this adapter is ``OptionsVenue`` only.
+Decision: a direct adapter, not OpenBB -- its ``deribit`` provider would pull pydantic and
+FastAPI into the core, and everything it serves without a key is covered here. OpenBB stays possible
+outside this package as a one-off cross-check of a chain snapshot. Deribit funding and DVOL are not here yet: this adapter is ``OptionsVenue`` only.
 
 API quirks this adapter absorbs (verified 2026-10-18):
 

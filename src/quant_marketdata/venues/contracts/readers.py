@@ -1,4 +1,4 @@
-"""Readers of the dated-contract store, without estimation (estimators live in Quant-lab).
+"""Readers of the dated-contract store, without estimation (estimators live in the code that reads it).
 
 - ``load_chain(underlying_id, at)``: each venue's last chain snapshot at or before ``at``, joined to the
   contract registry (expiry, strike, type, settlement index...). ``ts_snapshot`` shows how fresh it is.

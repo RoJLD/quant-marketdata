@@ -1,8 +1,7 @@
 """Backfill the canonical funding store from a raw archive of venue payloads.
 
 OKX (~94 days) and Bitget (90 days) serve their funding history over a rolling window only: every day not
-collected is lost. Quant-lab's ``scripts/collect_window_funding.py`` (scheduled task ``quant-window-collect``,
-work item ``wi-venue-window-collect``) archives the rows as served before they leave the window. The archive's
+collected is lost. A separate collector archives the rows as served before they leave the window. The archive's
 contract, which this module relies on:
 
     <root>/_raw/<venue>/funding/<instrument>.parquet

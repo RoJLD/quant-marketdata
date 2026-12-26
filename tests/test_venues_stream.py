@@ -1,4 +1,4 @@
-"""Stream recorder (venues.stream): ported from the Quant_Lighter prototype tests, on the venue-agnostic
+"""Stream recorder (venues.stream): ported from an earlier prototype's tests, on the venue-agnostic
 recorder with the Lighter protocol. No network: messages are built in the Lighter wire format."""
 
 from __future__ import annotations

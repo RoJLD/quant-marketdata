@@ -1,7 +1,5 @@
 """Canonical schemas of dated contracts: options, binaries, their quotes, trades, candles and settlements.
 
-Spec: Quant-lab ``docs/specs/2026-10-18-options-prediction-markets-design.md`` (§3.2, §3.3).
-
 Timestamps are naive UTC ``datetime64[ns]``. Unlike the perp tables, contract tables hold many rows per
 timestamp, so time is a **column** (``ts``, ``ts_snapshot``, ``expiry``) on a plain ``RangeIndex``.
 
